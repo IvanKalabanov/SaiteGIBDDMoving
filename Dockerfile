@@ -1,4 +1,4 @@
-FROM node:22-noble
+FROM node:22-trixie
 
 WORKDIR /app
 
