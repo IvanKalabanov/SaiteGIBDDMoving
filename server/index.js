@@ -244,6 +244,16 @@ db.serialize(() => {
       FOREIGN KEY (user_id) REFERENCES users(id)
     )
   `)
+  db.run(`
+    CREATE TABLE IF NOT EXISTS drafts (
+      user_id INTEGER NOT NULL,
+      kind TEXT NOT NULL,
+      payload TEXT NOT NULL DEFAULT '{}',
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, kind),
+      FOREIGN KEY (user_id) REFERENCES users(id)
+    )
+  `)
   db.run("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'inspector'", () => {})
   db.run("ALTER TABLE users ADD COLUMN official_name TEXT NOT NULL DEFAULT ''", () => {})
   db.run("ALTER TABLE users ADD COLUMN last_name TEXT NOT NULL DEFAULT ''", () => {})
