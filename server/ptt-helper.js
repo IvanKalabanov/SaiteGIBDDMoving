@@ -3,6 +3,7 @@ import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 export const PTT_HELPER_PORT = 17823
 
@@ -289,4 +290,5 @@ function launchHook(onLine) {
   })
 }
 
-startPttHelperServer()
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isMain) startPttHelperServer()

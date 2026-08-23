@@ -8,7 +8,6 @@ import path from 'node:path'
 import sqlite3 from 'sqlite3'
 import { fileURLToPath } from 'node:url'
 import { Server } from 'socket.io'
-import { startPttHelperServer } from './ptt-helper.js'
 
 const app = express()
 const server = http.createServer(app)
@@ -36,7 +35,12 @@ const dbPath = path.join(dbDir, 'app.db')
 
 fs.mkdirSync(dbDir, { recursive: true })
 
-const db = new sqlite3.Database(dbPath)
+const db = new sqlite3.Database(dbPath, (err) => {
+  if (err) {
+    console.error('Не удалось открыть базу SQLite:', err)
+    process.exit(1)
+  }
+})
 const organizations = ['ГИБДД']
 
 function dbRun(sql, params = []) {
@@ -2581,6 +2585,10 @@ server.on('error', (err) => {
 })
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`API and chat server started on http://localhost:${PORT}`)
-  if (process.platform === 'win32') startPttHelperServer()
+  console.log(`API and chat server started on http://localhost:${PORT} node=${process.version}`)
+  if (process.platform === 'win32') {
+    import('./ptt-helper.js')
+      .then((mod) => mod.startPttHelperServer())
+      .catch((err) => console.error('Фоновая рация:', err))
+  }
 })
