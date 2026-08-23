@@ -1,0 +1,58 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --bg: #eef2f6;
+  --card: #fff;
+  --text: #1c1c1c;
+  --muted: #5f6b7a;
+  --line: #c9c9c9;
+  --accent: #1d4ed8;
+  --danger: #8a1010;
+  color-scheme: light;
+}
+
+html.night {
+  --bg: #10151c;
+  --card: #18212c;
+  --text: #e7eef7;
+  --muted: #9aabbd;
+  --line: #2c3a4c;
+  --accent: #3d7cff;
+  --danger: #e35a5a;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 400px at 50% -80px, rgba(29, 78, 216, 0.12), transparent),
+    var(--bg);
+  color: var(--text);
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+button:hover {
+  border-color: var(--accent);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
