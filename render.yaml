@@ -1,14 +1,11 @@
 services:
   - type: web
     name: gibdd-portal
-    runtime: node
+    runtime: docker
     plan: free
-    buildCommand: npm install && npm rebuild sqlite3 && npm run build
-    startCommand: npm start
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: NODE_ENV
         value: production
-      - key: NODE_VERSION
-        value: "20"
       - key: JWT_SECRET
         generateValue: true
