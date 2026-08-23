@@ -532,12 +532,14 @@ app.post('/api/auth/register', async (req, res) => {
 
     const passwordHash = await bcrypt.hash(password, 10)
     const technicalEmail = `${nickname}_${Date.now()}@local.portal`
+    const existingChief = await dbGet("SELECT id FROM users WHERE role = 'chief' LIMIT 1")
+    const role = existingChief ? 'user' : 'chief'
     const result = await dbRun(
       `
         INSERT INTO users (nickname, email, password_hash, organization, role)
-        VALUES (?, ?, ?, ?, 'user')
+        VALUES (?, ?, ?, ?, ?)
       `,
-      [nickname, technicalEmail, passwordHash, organization],
+      [nickname, technicalEmail, passwordHash, organization, role],
     )
 
     const row = await dbGet(
