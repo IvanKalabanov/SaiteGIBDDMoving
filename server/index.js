@@ -30,10 +30,10 @@ const PORT = Number(process.env.PORT || 4000)
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const dbDir = path.resolve(__dirname, '../db')
-const dbPath = path.join(dbDir, 'app.db')
+const dbPath = process.env.DB_PATH || path.resolve(__dirname, '../db/app.db')
 
-fs.mkdirSync(dbDir, { recursive: true })
+fs.mkdirSync(path.dirname(dbPath), { recursive: true })
+console.log(`SQLite: ${dbPath}`)
 
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
